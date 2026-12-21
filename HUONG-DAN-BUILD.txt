@@ -1,0 +1,41 @@
+THẾ GIỚI THẦN TIÊN — KHUNG DỰ ÁN CAPACITOR (Android + iOS)
+
+Đây là bước chuyển website HTML hiện có sang cấu trúc dự án Capacitor.
+Các trang web gốc được giữ trong thư mục www/ cùng css/, js/ và assets/.
+Ứng dụng sử dụng Internet cho Firebase, YouTube và nội dung trực tuyến.
+
+YÊU CẦU
+- Node.js 22 trở lên cho Capacitor 8.
+- Android: Android Studio và Android SDK.
+- iOS: máy Mac có Xcode. Không thể tạo/ký IPA hoàn chỉnh trực tiếp trên Windows/Linux.
+
+CÁCH TIẾP TỤC TRÊN MÁY CÓ ANDROID STUDIO
+1. Giải nén ZIP.
+2. Mở Terminal tại thư mục có package.json.
+3. Chạy: npm install
+4. Chạy: npm install @capacitor/android
+5. Chạy: npx cap add android
+6. Chạy: npx cap sync android
+7. Chạy: npx cap open android
+8. Trong Android Studio, chạy thử trên điện thoại Android hoặc xuất APK.
+
+CÁCH TIẾP TỤC TRÊN MÁY MAC CÓ XCODE
+1. Tại cùng thư mục dự án, chạy: npm install
+2. Chạy: npm install @capacitor/ios
+3. Chạy: npx cap add ios
+4. Chạy: npx cap sync ios
+5. Chạy: npx cap open ios
+6. Chọn thiết bị iPhone, cấu hình Signing trong Xcode và chạy thử.
+   Muốn phân phối IPA/TestFlight/App Store cần cấu hình chữ ký và tài khoản Apple phù hợp.
+
+CẬP NHẬT WEBSITE SAU NÀY
+- Sửa các trang trong www/.
+- Chạy: npx cap sync
+- Mở lại dự án Android Studio/Xcode để build phiên bản mới.
+
+LƯU Ý QUAN TRỌNG
+- ZIP này là khung dự án và tài nguyên web đã được đặt đúng webDir; chưa phải APK/IPA.
+- Cần cài dependencies và tạo dự án native trên máy có Android Studio/Xcode.
+- Hồ sơ/điểm/sao hiện dùng localStorage theo README của website. Dữ liệu trong Safari/Chrome không tự động chuyển sang vùng lưu của app; cần sao lưu/khôi phục trước khi chuyển dùng app.
+- Nhận diện giọng nói dùng SpeechRecognition/Web Speech API. Cần kiểm thử trên thiết bị thật, đặc biệt iOS; nếu không ổn định sẽ phải bổ sung giải pháp native.
+- Chưa thay đổi logic học tập, giao diện, hay cấu trúc khóa LocalStorage.

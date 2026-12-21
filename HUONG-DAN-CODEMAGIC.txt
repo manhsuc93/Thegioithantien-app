@@ -1,0 +1,27 @@
+THẾ GIỚI THẦN TIÊN — CAPACITOR + CODEMAGIC
+
+Bộ mã nguồn này được chuẩn bị để Codemagic build trên máy chủ đám mây, không cần máy tính cá nhân.
+
+CÁC WORKFLOW TRONG codemagic.yaml
+1. android-debug-apk: tạo APK Android cài thử.
+2. ios-simulator-check: kiểm tra biên dịch iOS Simulator; file .app zip này KHÔNG cài trực tiếp lên iPhone.
+3. ios-signed-ipa: tạo IPA có chữ ký để đưa lên TestFlight/App Store; cần Apple Developer Program và cấu hình App Store Connect API key trên Codemagic.
+
+CÁCH THỰC HIỆN BẰNG IPHONE
+1. Giải nén ZIP trên iPhone hoặc tải các file trong đó lên repository GitHub.
+2. Đưa toàn bộ nội dung dự án vào thư mục gốc repository (phải nhìn thấy codemagic.yaml, package.json, capacitor.config.ts và www/ ở cùng cấp).
+3. Commit/push lên GitHub.
+4. Đăng nhập Codemagic, Add application, kết nối GitHub và chọn repository.
+5. Chọn nhánh chứa codemagic.yaml, bấm kiểm tra cấu hình và Start new build.
+6. Chạy workflow android-debug-apk trước; tải APK ở Artifacts khi build thành công.
+7. Để build IPA thật: trong Codemagic tạo App Store Connect API key có tên tham chiếu đúng là CodemagicASC, thêm API key .p8, cấu hình iOS certificate/provisioning profile cho bundle ID vn.thegioithantien.app; sau đó chạy ios-signed-ipa.
+
+LƯU Ý
+- Không gửi mật khẩu, private key, file .p8, certificate hoặc token trong chat hay commit lên GitHub. Chỉ thêm chúng vào mục mã hóa/Code signing của Codemagic.
+- iOS Simulator build chỉ kiểm tra biên dịch, không phải IPA cài được trên iPhone.
+- IPA cài trên iPhone cần chữ ký hợp lệ. Phân phối qua TestFlight/App Store yêu cầu Apple Developer Program.
+- Android APK debug dùng để cài thử. Phát hành Google Play cần bản release đã ký và thường dùng AAB.
+- App hiện tải nội dung online như Firebase/YouTube; cần Internet.
+- Dữ liệu localStorage trong Safari/Chrome không tự động chuyển sang vùng lưu của app. Cần kiểm thử và chuẩn bị sao lưu/khôi phục trước khi chuyển dữ liệu thật.
+- SpeechRecognition/Web Speech API cần kiểm tra trên thiết bị thật, nhất là iOS.
+- Chưa có APK/IPA được build trong gói này; đây là source + cấu hình CI cho Codemagic.

@@ -1,0 +1,21 @@
+{
+  "name": "the-gioi-than-tien",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ứng dụng Thế Giới Thần Tiên cho Android và iOS",
+  "scripts": {
+    "android": "cap open android",
+    "ios": "cap open ios",
+    "sync": "cap sync",
+    "sync:android": "cap sync android",
+    "sync:ios": "cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
