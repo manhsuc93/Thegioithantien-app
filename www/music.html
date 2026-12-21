@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d5bd0">
+<title>Góc Âm Nhạc – Thế Giới Thần Tiên</title>
+<style>
+:root{--ink:#27304a;--muted:#68728b;--purple:#6d5bd0;--purple-dark:#5141ad;--line:#e7e5f4;--shadow:0 14px 38px rgba(61,48,122,.10)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 5%,#fff4d8 0,transparent 28%),radial-gradient(circle at 92% 12%,#e8e4ff 0,transparent 30%),linear-gradient(160deg,#f8f7ff,#f1f8ff 55%,#fff8f0)}
+.wrap{width:min(920px,100%);margin:auto;padding:18px 16px 36px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.back{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#5141ad;background:#fff;border:1px solid #e5e0ff;padding:10px 14px;border-radius:14px;font-weight:800;box-shadow:0 4px 12px #5141ad12}.brand{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.hero{position:relative;overflow:hidden;padding:30px 24px;border-radius:28px;background:linear-gradient(120deg,#6554c7,#8879e8 58%,#a8b8ff);color:#fff;box-shadow:0 18px 42px #6554c733}.hero:after{content:"♫";position:absolute;right:28px;top:-35px;font-size:180px;line-height:1;color:#ffffff20;transform:rotate(12deg)}.hero-icon{font-size:44px}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.15;margin:8px 0}.hero p{max-width:590px;margin:0;color:#f1efff;line-height:1.6}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.chip{padding:7px 11px;border-radius:99px;background:#ffffff24;border:1px solid #ffffff45;font-size:12px;font-weight:750}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.panel{background:#ffffffeb;border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:19px;margin:0 0 6px}.desc{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 14px}.video{position:relative;aspect-ratio:16/9;background:#17152b;border-radius:15px;overflow:hidden}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.field{display:flex;gap:8px;margin-top:12px}.field input{min-width:0;flex:1;border:1px solid #ddd9f1;border-radius:12px;padding:12px;font-size:14px;background:#fff;color:var(--ink)}button{font:inherit;cursor:pointer}.action{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:11px 15px;font-weight:800}.action:active{transform:scale(.98)}.filebox{border:2px dashed #c9c3f1;background:#f8f7ff;border-radius:16px;padding:16px;text-align:center}.filebox .music-icon{font-size:36px}.filebox input{display:block;width:100%;margin:12px 0 4px;font-size:13px}audio{width:100%;margin-top:14px}.hint{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0 0}.status{font-size:13px;font-weight:700;color:#5141ad;min-height:20px;margin-top:8px}.bottom-note{margin:17px 4px 0;text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.hero{padding:25px 20px}.hero:after{right:12px;font-size:130px}.field{flex-direction:column}.field .action{width:100%}.topbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar"><a class="back" href="index.html#home">← Về các chủ đề</a><div class="brand">THẾ GIỚI THẦN TIÊN</div></div>
+  <section class="hero">
+    <div class="hero-icon">🎵✨</div>
+    <h1>Góc Âm Nhạc</h1>
+    <p>Một góc nhỏ để bé thư giãn, nghe những giai điệu yêu thích sau giờ học. Bố mẹ có thể mở video YouTube hoặc chọn bài nhạc có sẵn trong thiết bị.</p>
+    <div class="chips"><span class="chip">🎧 Nghe nhạc thư giãn</span><span class="chip">📱 Dùng trên điện thoại</span><span class="chip">🌈 Giao diện thân thiện</span></div>
+  </section>
+  <section class="grid" aria-label="Trình phát nhạc">
+    <article class="panel">
+      <h2>▶️ Nghe nhạc từ YouTube</h2>
+      <p class="desc">Video gợi ý được mở sẵn. Bé có thể dán một đường dẫn YouTube khác để nghe nội dung phù hợp.</p>
+      <div class="video"><iframe id="youtube-frame" title="Trình phát YouTube" src="https://www.youtube-nocookie.com/embed/hl5XQo4Wy6Y?rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+      <div class="field"><input id="youtube-url" type="url" inputmode="url" value="https://youtu.be/hl5XQo4Wy6Y" placeholder="Dán link YouTube tại đây" aria-label="Đường dẫn YouTube"><button class="action" id="open-youtube" type="button">Mở video</button></div>
+      <div class="status" id="youtube-status" aria-live="polite"></div>
+      <p class="hint">Lưu ý: một số video có thể không cho phép phát nhúng. Khi đó, hãy mở video trực tiếp trên YouTube.</p>
+    </article>
+    <article class="panel">
+      <h2>🎼 Nhạc có sẵn trên thiết bị</h2>
+      <p class="desc">Chọn một tệp âm thanh từ iPhone, điện thoại Android hoặc máy tính để phát ngay trong trang.</p>
+      <div class="filebox"><div class="music-icon">🎶</div><strong>Chọn bài nhạc của bé</strong><input id="music-file" type="file" accept="audio/*" aria-label="Chọn tệp nhạc"><div class="hint">Hỗ trợ các định dạng âm thanh mà trình duyệt và thiết bị có thể phát.</div></div>
+      <audio id="audio-player" controls preload="metadata"></audio>
+      <div class="field"><button class="action" id="stop-audio" type="button">■ Dừng nhạc</button></div>
+      <div class="status" id="file-status" aria-live="polite">Chưa chọn tệp nhạc.</div>
+      <p class="hint">Tệp nhạc được phát trực tiếp trên thiết bị, không tải lên website.</p>
+    </article>
+  </section>
+  <p class="bottom-note">💜 Chúc bé có những phút giây nghe nhạc vui vẻ và nhẹ nhàng!</p>
+</main>
+<script>
+(() => {
+  const frame = document.getElementById('youtube-frame');
+  const urlInput = document.getElementById('youtube-url');
+  const audio = document.getElementById('audio-player');
+  const fileInput = document.getElementById('music-file');
+  const youtubeStatus = document.getElementById('youtube-status');
+  const fileStatus = document.getElementById('file-status');
+  let objectUrl = null;
+
+  function getEmbedUrl(raw) {
+    try {
+      const url = new URL(raw.trim());
+      let id = '';
+      if (url.hostname === 'youtu.be' || url.hostname.endsWith('.youtu.be')) id = url.pathname.split('/').filter(Boolean)[0] || '';
+      else if (url.hostname === 'youtube.com' || url.hostname.endsWith('.youtube.com')) {
+        if (url.pathname === '/watch') id = url.searchParams.get('v') || '';
+        else if (/^\/(shorts|live|embed)\//.test(url.pathname)) id = url.pathname.split('/')[2] || '';
+      }
+      return /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1` : '';
+    } catch (_) { return ''; }
+  }
+
+  document.getElementById('open-youtube').addEventListener('click', () => {
+    const embed = getEmbedUrl(urlInput.value);
+    if (!embed) { youtubeStatus.textContent = 'Đường dẫn YouTube chưa hợp lệ. Bé hãy kiểm tra lại nhé.'; return; }
+    audio.pause();
+    frame.src = embed;
+    youtubeStatus.textContent = 'Đã tải video. Chạm nút phát trong khung video để nghe.';
+  });
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file);
+    frame.src = 'about:blank';
+    audio.src = objectUrl;
+    audio.load();
+    fileStatus.textContent = `Đang chọn: ${file.name}`;
+    const attempt = audio.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(() => { fileStatus.textContent = `Đã chọn ${file.name}. Nhấn nút phát trên trình nghe nhạc.`; });
+  });
+
+  audio.addEventListener('play', () => { frame.src = 'about:blank'; });
+  document.getElementById('stop-audio').addEventListener('click', () => {
+    audio.pause();
+    audio.currentTime = 0;
+    fileStatus.textContent = 'Đã dừng phát nhạc.';
+  });
+  window.addEventListener('pagehide', () => { if (objectUrl) URL.revokeObjectURL(objectUrl); });
+})();
+</script>
+</body>
+</html>
